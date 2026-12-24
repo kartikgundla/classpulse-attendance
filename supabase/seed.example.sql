@@ -1,0 +1,11 @@
+-- ClassPulse — Fictional Seed Template (Phase 2+)
+-- IMPORTANT: Contains fictional demo placeholders ONLY.
+-- Never place real student names, emails, enrollment numbers, or credentials here.
+--
+-- Once Phase 2 SQL migrations are applied in Supabase, replace placeholder UUIDs
+-- with your test auth user UUID from auth.users before running in a local/staging DB.
+
+-- Example:
+-- INSERT INTO public.institutions (id, name, code, timezone)
+-- VALUES ('00000000-0000-0000-0000-000000000010', 'Example Polytechnic Institute', 'EPI', 'Asia/Kolkata')
+-- ON CONFLICT DO NOTHING;
