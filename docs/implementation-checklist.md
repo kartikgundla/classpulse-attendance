@@ -16,14 +16,15 @@
 - [x] Add GitHub Actions CI workflow (`.github/workflows/ci.yml`).
 - [x] Run initial frontend lint/typecheck/build and backend ruff/pytest checks.
 
-## Phase 2: Database & Authentication — [Pending Approval]
-- [ ] Write reproducible SQL migrations in `supabase/migrations/` (tables, constraints, indexes, triggers, RPCs).
-- [ ] Implement RLS policies and helper functions on every table.
-- [ ] Add `supabase/seed.example.sql` (fictional students only) and pgTAP/SQL RLS tests.
-- [ ] Implement FastAPI JWT verification middleware (asymmetric JWKS + fallback Auth check).
-- [ ] Implement RBAC dependencies (`primary_cr`, `assistant_cr`, `student`, future `faculty`).
-- [ ] Build Auth pages in frontend (Login, Register / Invite acceptance, Forgot Password, Privacy).
-- [ ] Add authentication & authorization security tests.
+## Phase 2: Database & Authentication — [In Progress: Supabase & Backend Complete]
+- [x] Write reproducible SQL migrations in `supabase/migrations/` (tables, constraints, indexes, triggers, RPCs).
+- [x] Implement RLS policies and helper functions on every table.
+- [x] Add `supabase/seed.example.sql` (fictional students only) and transactional SQL RLS tests (`supabase/tests/001_rls_isolation_test.sql`).
+- [x] Implement FastAPI JWT verification service (asymmetric JWKS + HS256 Auth-server fallback).
+- [x] Implement RBAC dependencies (`primary_cr`, `assistant_cr`, `student`, future `faculty`) and `/api/v1/auth/me` + `/api/v1/classes/{class_id}/membership`.
+- [x] Add authentication & authorization security tests (`test_security_jwt.py`, `test_rbac.py`).
+- [ ] Apply migrations & run SQL RLS tests against a live Supabase project (requires project credentials/CLI).
+- [ ] Build Auth pages in frontend (Login, Register / Invite acceptance, Forgot Password).
 
 ## Phase 3: Class Management — [Pending]
 - [ ] Class CRUD and class settings (threshold, timezone, attendance policy).

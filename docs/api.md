@@ -24,6 +24,8 @@
 | Group | Method & Path | Access | Status |
 | --- | --- | --- | --- |
 | System | `GET /api/v1/health` | Public | **Implemented** |
+| Auth | `GET /api/v1/auth/me` | Authenticated | **Implemented (P2)** |
+| | `GET /api/v1/classes/{class_id}/membership` | Class Member | **Implemented (P2)** |
 | Classes | `GET /api/v1/classes` | Authenticated | Planned (P3) |
 | | `POST /api/v1/classes` | Authenticated (becomes Primary CR) | Planned (P3) |
 | | `GET /api/v1/classes/{class_id}` | Class Member | Planned (P3) |
