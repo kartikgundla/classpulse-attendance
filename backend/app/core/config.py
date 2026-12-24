@@ -24,16 +24,19 @@ class Settings(BaseSettings):
     # Comma-separated allowed frontend origins (no wildcard credentials in production)
     frontend_origin: str = "http://localhost:5173"
 
-    # Supabase settings (optional in Phase 1 foundation; required for Phase 2+ protected routes)
+    # Supabase configuration (use publishable/secret keys; never expose secret key to frontend)
     supabase_url: str = ""
     supabase_publishable_key: str = ""
     supabase_secret_key: str = ""
     supabase_jwt_issuer: str = ""
 
+    # JWT verification settings (max 10 min JWKS cache per Supabase signing-key docs)
+    jwt_audience: str = "authenticated"
+    jwks_cache_ttl_seconds: int = 600
+
     @property
     def cors_origins(self) -> list[str]:
-        origins = [origin.strip() for origin in self.frontend_origin.split(",") if origin.strip()]
-        return origins
+        return [origin.strip() for origin in self.frontend_origin.split(",") if origin.strip()]
 
     @field_validator("timezone")
     @classmethod
@@ -43,6 +46,13 @@ class Settings(BaseSettings):
             raise ValueError("TIMEZONE must not be empty.")
         return cleaned
 
+    @field_validator("jwks_cache_ttl_seconds")
+    @classmethod
+    def validate_jwks_ttl(cls, value: int) -> int:
+        if value <= 0 or value > 600:
+            raise ValueError("JWKS cache TTL must be between 1 and 600 seconds.")
+        return value
+
     @property
     def is_production(self) -> bool:
         return self.environment == "production"
@@ -50,6 +60,19 @@ class Settings(BaseSettings):
     @property
     def supabase_configured(self) -> bool:
         return bool(self.supabase_url and self.supabase_publishable_key)
+
+    @property
+    def resolved_jwt_issuer(self) -> str:
+        if self.supabase_jwt_issuer.strip():
+            return self.supabase_jwt_issuer.strip().rstrip("/")
+        if self.supabase_url.strip():
+            return f"{self.supabase_url.strip().rstrip('/')}/auth/v1"
+        return ""
+
+    @property
+    def supabase_jwks_url(self) -> str:
+        issuer = self.resolved_jwt_issuer
+        return f"{issuer}/.well-known/jwks.json" if issuer else ""
 
 
 @lru_cache
